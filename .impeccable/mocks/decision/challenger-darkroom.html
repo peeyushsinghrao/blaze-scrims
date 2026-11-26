@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VANGUARD SCRIMS — Dispatch Bay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #1A1108; color: #F5EFE6; font-family: 'Work Sans', sans-serif; }
+  header { height: 72px; padding: 0 56px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #382510; }
+  .logo { font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; color: #D97706; }
+  .nav { display: flex; gap: 32px; font-size: 14px; color: #CBBBA7; }
+  .main { padding: 48px 56px; }
+  h1 { font-family: 'Oswald', sans-serif; font-size: 82px; line-height: 0.94; text-transform: uppercase; max-width: 960px; }
+  h1 span { color: #D97706; }
+  .sub { margin-top: 18px; font-size: 18px; color: #D4C4B0; max-width: 640px; }
+  .stations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+  .st { background: #24170B; border: 1px solid #4A3116; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 310px; }
+  .st.active { background: #D97706; color: #1A1108; border-color: #F5EFE6; }
+  .st-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; opacity: 0.85; }
+  .st-title { font-family: 'Oswald', sans-serif; font-size: 32px; text-transform: uppercase; margin: 14px 0 10px; }
+  .st-desc { font-size: 15px; line-height: 1.5; }
+  .st-foot { font-family: 'JetBrains Mono', monospace; font-size: 13px; padding-top: 14px; border-top: 1px solid rgba(245,239,230,0.2); }
+  .st.active .st-foot { border-top-color: rgba(26,17,8,0.25); font-weight: 700; }
+  .bar { margin-top: 32px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #382510; padding-top: 24px; }
+  .btn { background: #F5EFE6; color: #1A1108; font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; padding: 14px 36px; text-decoration: none; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VANGUARD SCRIMS</div>
+  <div class="nav"><span>Schedule</span><span>Scoring</span><span>Anti-Cheat</span><span>Register</span></div>
+</header>
+<div class="main">
+  <h1>FOUR STEPS FROM <span>UPI LOCK</span> TO CUSTOM ROOM DROP</h1>
+  <p class="sub">No account walls. Every Free Fire Max paid lobby follows a timed dispatch sequence with transparent payouts.</p>
+  <div class="stations">
+    <div class="st active">
+      <div><div class="st-num">STAGE 01 · SELECT</div><div class="st-title">Pick Lobby Tier</div><p class="st-desc">Starter ₹30 (3 matches), Pro ₹50 (4 matches), or Elite ₹100 (6 matches). Open slot counts shown upfront.</p></div>
+      <div class="st-foot">12 SQUADS / ROOM</div>
+    </div>
+    <div class="st">
+      <div><div class="st-num">STAGE 02 · VERIFY</div><div class="st-title">Send UPI Entry</div><p class="st-desc">Pay directly via GPay, PhonePe, or Paytm and attach your captain Free Fire UID and squad tag.</p></div>
+      <div class="st-foot">NO BETTING · SKILL FEE</div>
+    </div>
+    <div class="st">
+      <div><div class="st-num">STAGE 03 · DISPATCH</div><div class="st-title">Room ID Drops</div><p class="st-desc">Verified captains receive Room ID & Password via WhatsApp and Discord 10 minutes before match lock.</p></div>
+      <div class="st-foot">T-10 MIN RELEASE</div>
+    </div>
+    <div class="st">
+      <div><div class="st-num">STAGE 04 · SETTLE</div><div class="st-title">Instant Payout</div><p class="st-desc">Placement + kill scores verified right after final match. Top 3 and Kill MVP paid out directly via UPI.</p></div>
+      <div class="st-foot">1ST 50% · 2ND 30% · MVP</div>
+    </div>
+  </div>
+  <div class="bar">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#D97706;">MOBILE ONLY · BERMUDA / PURGATORY / KALAHARI</span>
+    <a class="btn" href="#book">BOOK TONIGHT'S SLOT</a>
+  </div>
+</div>
+</body>
+</html>

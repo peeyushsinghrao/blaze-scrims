@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VANGUARD SCRIMS — Broadcast Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: #111317; color: #F4F5F7; font-family: 'Archivo', sans-serif; }
+  header { height: 72px; padding: 0 56px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232832; }
+  .logo { font-family: 'Archivo Black', sans-serif; font-size: 22px; letter-spacing: 0.04em; }
+  .logo span { color: #E5A93C; }
+  .nav { display: flex; gap: 36px; font-size: 14px; font-weight: 600; color: #9BA3B0; }
+  .btn-top { background: #E5A93C; color: #111317; padding: 10px 22px; font-weight: 700; font-size: 14px; text-decoration: none; }
+  .hero { padding: 56px 56px 0; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+  h1 { font-family: 'Archivo Black', sans-serif; font-size: 74px; line-height: 0.96; letter-spacing: -0.02em; text-transform: uppercase; }
+  h1 em { font-style: normal; color: #E5A93C; }
+  .lead { margin-top: 22px; font-size: 18px; color: #B4BAC5; line-height: 1.55; max-width: 580px; }
+  .cta-row { display: flex; gap: 16px; margin-top: 32px; }
+  .cta-gold { background: #E5A93C; color: #111317; padding: 16px 32px; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .cta-line { border: 1px solid #353C4A; color: #F4F5F7; padding: 16px 28px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .desk-card { background: #1C2028; border-top: 4px solid #E5A93C; padding: 28px; }
+  .desk-head { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E5A93C; margin-bottom: 18px; }
+  .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #2A303B; font-size: 15px; }
+  .row strong { font-family: 'JetBrains Mono', monospace; color: #E5A93C; }
+  .lower-third { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: #171A21; border-top: 2px solid #E5A93C; padding: 28px 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .lt-card { background: #111317; border: 1px solid #2A303B; padding: 20px 24px; }
+  .lt-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E5A93C; margin-bottom: 10px; }
+  .lt-title { font-family: 'Archivo Black', sans-serif; font-size: 24px; margin-bottom: 6px; }
+  .lt-meta { font-size: 14px; color: #9BA3B0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VANGUARD <span>SCRIMS</span></div>
+  <div class="nav"><span>Lobbies</span><span>Scoring</span><span>Rules</span><span>Standings</span></div>
+  <a class="btn-top" href="#register">Register Squad</a>
+</header>
+<section class="hero">
+  <div>
+    <h1>COMPETITIVE<br><em>SQUAD SCRIMS</em><br>EVERY NIGHT</h1>
+    <p class="lead">Transparent 12-squad custom rooms for Free Fire Max. View prize splits before paying via UPI and collect Room IDs 10 minutes before drop.</p>
+    <div class="cta-row">
+      <a class="cta-gold" href="#register">Reserve Lobby Slot</a>
+      <a class="cta-line" href="#scoring">Official Point Table</a>
+    </div>
+  </div>
+  <div class="desk-card">
+    <div class="desk-head"><span>OFFICIAL FFWS MATRIX</span><span>48 PLAYERS / 12 SQUADS</span></div>
+    <div class="row"><span>#1 Booyah Placement</span><strong>12 PTS</strong></div>
+    <div class="row"><span>#2 Runner-Up</span><strong>09 PTS</strong></div>
+    <div class="row"><span>#3 Podium Finish</span><strong>08 PTS</strong></div>
+    <div class="row"><span>#4 – #10 Placement</span><strong>07 → 01 PTS</strong></div>
+    <div class="row"><span>Per Squad Elimination</span><strong>+1 PT</strong></div>
+    <div class="row"><span>Device Rule</span><strong>MOBILE ONLY</strong></div>
+  </div>
+</section>
+<div class="lower-third">
+  <div class="lt-card">
+    <div class="lt-top"><span>11:00 AM / 3:00 PM IST</span><span>₹30 ENTRY</span></div>
+    <div class="lt-title">STARTER LOBBY</div>
+    <div class="lt-meta">3 Matches · ₹300 Prize Pool · Instant UPI</div>
+  </div>
+  <div class="lt-card" style="border-color:#E5A93C;">
+    <div class="lt-top"><span>7:00 PM / 9:00 PM IST</span><span>₹50 ENTRY</span></div>
+    <div class="lt-title">PRIME PRO LOBBY</div>
+    <div class="lt-meta">4 Matches · ₹600 Prize Pool · Kill MVP Bonus</div>
+  </div>
+  <div class="lt-card">
+    <div class="lt-top"><span>11:00 PM / WEEKENDS</span><span>₹100 ENTRY</span></div>
+    <div class="lt-title">ELITE CLASH</div>
+    <div class="lt-meta">6 Matches · ₹1,200 Prize Pool · Full 4-Map Set</div>
+  </div>
+</div>
+</body>
+</html>

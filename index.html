@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANGUARD SCRIMS — Daily Free Fire Max Paid Scrims</title>
+  <meta name="description" content="Open-ledger Free Fire Max daily paid scrims. Inspect live lobby slots, 12-squad payout math, official FFWS points scoring, and reserve directly via UPI and WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══ TOP UTILITY BAR ═══ -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-lockup" aria-label="Vanguard Scrims home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-wordmark" data-config-brand>VANGUARD SCRIMS</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#schedule">Lobbies</a>
+        <a href="#scoring">Scoring &amp; Calculator</a>
+        <a href="#rules">Rules</a>
+        <a href="#standings">Standings</a>
+        <a href="#register">Register</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="#register" class="btn btn-amber btn-compact" id="navReserveBtn">Reserve Slot</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#schedule">Lobbies &amp; Schedule</a>
+      <a href="#scoring">Scoring &amp; Calculator</a>
+      <a href="#rules">Fair-Play Rules</a>
+      <a href="#standings">Standings</a>
+      <a href="#register" class="drawer-cta">Reserve Squad Slot</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ═══ FIRST VIEWPORT: PIT-BOARD + MATCHDAY TICKET ═══ -->
+    <section class="pitboard-hero" id="top" aria-label="Daily Scrims Lobby Board">
+      <div class="container hero-split">
+        <!-- Left: Anodized Steel Pit-Board -->
+        <div class="pit-column">
+          <h1 class="hero-headline">
+            DAILY FREE FIRE<br />
+            <span class="headline-accent">PAID SCRIMS.</span>
+          </h1>
+
+          <p class="hero-lead">
+            4v4 Squad custom rooms with open slot visibility, exact 12-team rupee splits, mobile-only anti-cheat, and Room ID release 10 minutes before match lock — without forcing a login wall.
+          </p>
+
+          <!-- Tier Selector Strip -->
+          <div class="tier-selector" role="tablist" aria-label="Select paid scrim tier">
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier="starter">
+              <span class="tier-tab-top">
+                <span class="tier-tab-name">STARTER</span>
+                <span class="tier-tab-tag">3 Maps</span>
+              </span>
+              <span class="tier-tab-fee">₹30</span>
+              <span class="tier-tab-pool">₹300 Prize Pool</span>
+            </button>
+
+            <button type="button" class="tier-tab is-active" role="tab" aria-selected="true" data-tier="pro">
+              <span class="tier-tab-top">
+                <span class="tier-tab-name">PRIME PRO</span>
+                <span class="tier-tab-tag">4 Maps</span>
+              </span>
+              <span class="tier-tab-fee">₹50</span>
+              <span class="tier-tab-pool">₹600 Prize Pool</span>
+            </button>
+
+            <button type="button" class="tier-tab" role="tab" aria-selected="false" data-tier="elite">
+              <span class="tier-tab-top">
+                <span class="tier-tab-name">ELITE CUP</span>
+                <span class="tier-tab-tag">6 Maps</span>
+              </span>
+              <span class="tier-tab-fee">₹100</span>
+              <span class="tier-tab-pool">₹1,200 Prize Pool</span>
+            </button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#register" class="btn btn-amber" id="heroBookBtn">Book Selected Slot — ₹50</a>
+            <a href="#scoring" class="btn btn-steel-outline">Open Points Calculator</a>
+          </div>
+
+          <dl class="hero-spec-strip">
+            <div>
+              <dt>FORMAT</dt>
+              <dd>12 Squads · 48 Players</dd>
+            </div>
+            <div>
+              <dt>DEVICE POLICY</dt>
+              <dd>Android &amp; iOS Only</dd>
+            </div>
+            <div>
+              <dt>SETTLEMENT</dt>
+              <dd>UPI After Verification</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right: Chalk-Paper Matchday Gate Ticket -->
+        <aside class="matchday-ticket" aria-label="Selected Lobby Preview">
+          <div class="ticket-header">
+            <div>
+              <h2 class="ticket-heading" id="ticketHeading">PRIME PRO · 07:00 PM IST</h2>
+              <p class="ticket-sub" id="ticketSub">4-Match Rotation · Sample Lobby #P19 (Demo Preview)</p>
+            </div>
+            <div class="window-switcher" id="windowSwitcher" role="group" aria-label="Lobby time options">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <!-- Payout Matrix -->
+          <div class="payout-row" id="ticketPayouts" aria-live="polite">
+            <div class="payout-cell">
+              <span class="payout-label">1st Booyah</span>
+              <span class="payout-value is-highlight" id="payFirst">₹250</span>
+            </div>
+            <div class="payout-cell">
+              <span class="payout-label">2nd Place</span>
+              <span class="payout-value" id="paySecond">₹180</span>
+            </div>
+            <div class="payout-cell">
+              <span class="payout-label">3rd Place</span>
+              <span class="payout-value" id="payThird">₹100</span>
+            </div>
+            <div class="payout-cell">
+              <span class="payout-label">Kill MVP</span>
+              <span class="payout-value" id="payMvp">₹70</span>
+            </div>
+          </div>
+
+          <!-- Clickable 12-Slot Custom Room Matrix -->
+          <div class="slot-matrix-head">
+            <span>Custom Room Roster (Click any Open slot to claim)</span>
+            <span class="mono-meta" id="slotOpenCount">4 Open / 12</span>
+          </div>
+          <div class="slot-matrix" id="heroSlotMatrix" role="group" aria-label="Custom room slots 1 to 12">
+            <!-- Populated by script.js -->
+          </div>
+
+          <div class="ticket-footer">
+            <span class="ticket-maps" id="ticketMaps">BERMUDA · PURGATORY · KALAHARI · NEXTERRA</span>
+            <span class="ticket-selection" id="ticketSelectionNote">Selected: Slot #09</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 2: BENCHMARK & DAILY SCHEDULE ═══ -->
+    <section class="surface-chalk section-block" id="schedule">
+      <div class="container">
+        <div class="threshold-bar">
+          <h2 class="section-heading">DAILY LOBBY SCHEDULE</h2>
+          <p class="threshold-note">All entry fees, match counts, and prize splits visible before signup — no hidden lobby gates.</p>
+        </div>
+
+        <div class="ops-strip">
+          <div class="ops-item">
+            <h3>Upfront Fee &amp; Split Transparency</h3>
+            <p>Inspect exact entry cost and 1st / 2nd / 3rd / Kill MVP rupee allocations before entering a single squad detail.</p>
+          </div>
+          <div class="ops-item">
+            <h3>Single-Step WhatsApp + UPI Dispatch</h3>
+            <p>Submit squad name, captain UID, and slot choice directly; receive payment verification and Room ID 10 minutes prior.</p>
+          </div>
+          <div class="ops-item">
+            <h3>Strict Mobile-Only Room Integrity</h3>
+            <p>BlueStacks, MSI, and third-party scripts trigger immediate disqualification without refund. Fair gunplay every block.</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ledger-table" id="scheduleTable">
+            <thead>
+              <tr>
+                <th scope="col">Time (IST)</th>
+                <th scope="col">Session</th>
+                <th scope="col">Tier</th>
+                <th scope="col">Maps</th>
+                <th scope="col">Entry / Squad</th>
+                <th scope="col">Prize Pool</th>
+                <th scope="col">Open Slots (Demo)</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">11:00 AM</td>
+                <td>Morning Rush</td>
+                <td><span class="tier-pill">STARTER</span></td>
+                <td>Bermuda, Purgatory, Kalahari (3)</td>
+                <td class="mono-cell">₹30</td>
+                <td class="mono-cell strong-num">₹300</td>
+                <td class="mono-cell">5 / 12 Open</td>
+                <td><button type="button" class="table-action-btn" data-pick-tier="starter" data-pick-window="S11">Select Lobby</button></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">03:00 PM</td>
+                <td>Afternoon Drop</td>
+                <td><span class="tier-pill">STARTER</span></td>
+                <td>Bermuda, Purgatory, Kalahari (3)</td>
+                <td class="mono-cell">₹30</td>
+                <td class="mono-cell strong-num">₹300</td>
+                <td class="mono-cell">5 / 12 Open</td>
+                <td><button type="button" class="table-action-btn" data-pick-tier="starter" data-pick-window="S15">Select Lobby</button></td>
+              </tr>
+              <tr class="row-featured">
+                <td class="mono-cell">07:00 PM</td>
+                <td>Prime Time</td>
+                <td><span class="tier-pill is-pro">PRIME PRO</span></td>
+                <td>Bermuda, Purgatory, Kalahari, Nexterra (4)</td>
+                <td class="mono-cell">₹50</td>
+                <td class="mono-cell strong-num">₹600</td>
+                <td class="mono-cell">4 / 12 Open</td>
+                <td><button type="button" class="table-action-btn is-primary" data-pick-tier="pro" data-pick-window="P19">Select Lobby</button></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">09:00 PM</td>
+                <td>Night Grind</td>
+                <td><span class="tier-pill is-pro">PRIME PRO</span></td>
+                <td>Bermuda, Purgatory, Kalahari, Nexterra (4)</td>
+                <td class="mono-cell">₹50</td>
+                <td class="mono-cell strong-num">₹600</td>
+                <td class="mono-cell">4 / 12 Open</td>
+                <td><button type="button" class="table-action-btn" data-pick-tier="pro" data-pick-window="P21">Select Lobby</button></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">11:00 PM</td>
+                <td>Midnight Clash</td>
+                <td><span class="tier-pill is-elite">ELITE CUP</span></td>
+                <td>Full 6-Match Rotation</td>
+                <td class="mono-cell">₹100</td>
+                <td class="mono-cell strong-num">₹1,200</td>
+                <td class="mono-cell">4 / 12 Open</td>
+                <td><button type="button" class="table-action-btn" data-pick-tier="elite" data-pick-window="E23">Select Lobby</button></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">Sat–Sun 08:00 PM</td>
+                <td>Weekend Cup</td>
+                <td><span class="tier-pill is-elite">ELITE CUP</span></td>
+                <td>Full 6-Match Rotation</td>
+                <td class="mono-cell">₹100</td>
+                <td class="mono-cell strong-num">₹1,200</td>
+                <td class="mono-cell">6 / 12 Open</td>
+                <td><button type="button" class="table-action-btn" data-pick-tier="elite" data-pick-window="EW20">Select Lobby</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 3: SCORING MATRIX & INTERACTIVE CALCULATOR ═══ -->
+    <section class="surface-steel section-block" id="scoring">
+      <div class="container">
+        <div class="threshold-bar is-dark">
+          <h2 class="section-heading">SCORING MATRIX &amp; POINTS CALCULATOR</h2>
+          <p class="threshold-note">Standard 12-squad competitive scoring: Placement Points + 1 Point per Elimination.</p>
+        </div>
+
+        <div class="scoring-split">
+          <div class="scoring-matrix-box">
+            <h3 class="sub-heading">Official Placement Points</h3>
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rank</th>
+                  <th scope="col">Placement</th>
+                  <th scope="col">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-booyah">
+                  <td class="mono-cell">#01</td>
+                  <td>Booyah (1st Place)</td>
+                  <td class="mono-cell">12 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#02</td>
+                  <td>Runner-Up</td>
+                  <td class="mono-cell">9 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#03</td>
+                  <td>3rd Place</td>
+                  <td class="mono-cell">8 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#04</td>
+                  <td>4th Place</td>
+                  <td class="mono-cell">7 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#05</td>
+                  <td>5th Place</td>
+                  <td class="mono-cell">6 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#06</td>
+                  <td>6th Place</td>
+                  <td class="mono-cell">5 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#07</td>
+                  <td>7th Place</td>
+                  <td class="mono-cell">4 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#08</td>
+                  <td>8th Place</td>
+                  <td class="mono-cell">3 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#09</td>
+                  <td>9th Place</td>
+                  <td class="mono-cell">2 PTS</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#10</td>
+                  <td>10th Place</td>
+                  <td class="mono-cell">1 PT</td>
+                </tr>
+                <tr>
+                  <td class="mono-cell">#11–12</td>
+                  <td>Early Exit</td>
+                  <td class="mono-cell">0 PTS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="calculator-panel">
+            <h3 class="sub-heading">Squad Score Estimator</h3>
+            <p class="calc-intro">Simulate a match block to check how kills and Booyahs stack under official tie-breakers.</p>
+
+            <div class="calc-control">
+              <div class="calc-label-row">
+                <label for="calcPlace">Average Placement Rank</label>
+                <span class="mono-readout" id="calcPlaceVal">#1 (12 pts)</span>
+              </div>
+              <input type="range" id="calcPlace" min="1" max="12" value="1" />
+            </div>
+
+            <div class="calc-control">
+              <div class="calc-label-row">
+                <label for="calcKills">Total Eliminations (Kills)</label>
+                <span class="mono-readout" id="calcKillsVal">14 Kills (+14 pts)</span>
+              </div>
+              <input type="range" id="calcKills" min="0" max="40" value="14" />
+            </div>
+
+            <div class="calc-control">
+              <div class="calc-label-row">
+                <label for="calcMatches">Matches in Block</label>
+                <span class="mono-readout" id="calcMatchesVal">4 Matches</span>
+              </div>
+              <input type="range" id="calcMatches" min="1" max="6" value="4" />
+            </div>
+
+            <div class="calc-result-card" aria-live="polite">
+              <div class="calc-total-block">
+                <span class="calc-total-label">PROJECTED SESSION SCORE</span>
+                <span class="calc-total-num" id="calcTotalScore">62 PTS</span>
+              </div>
+              <div class="calc-breakdown">
+                <div><span>Placement Total</span><strong id="calcPlaceTotal">48 PTS</strong></div>
+                <div><span>Elimination Total</span><strong id="calcKillTotal">14 PTS</strong></div>
+                <div><span>Tie-Breaker Priority</span><strong>Booyahs → Kills</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 4: INTEGRITY, DISPATCH FLOW & RULES ═══ -->
+    <section class="surface-chalk section-block" id="rules">
+      <div class="container">
+        <div class="threshold-bar">
+          <h2 class="section-heading">DISPATCH FLOW &amp; FAIR-PLAY PROTOCOL</h2>
+          <p class="threshold-note">Skill-based competition standards enforced across every custom room.</p>
+        </div>
+
+        <div class="rules-split">
+          <div class="dispatch-column">
+            <h3 class="sub-heading-dark">Matchday Sequence</h3>
+            <ol class="sequence-list">
+              <li>
+                <span class="seq-step">01</span>
+                <div>
+                  <strong>Pick Tier &amp; Room Slot</strong>
+                  <p>Select Starter, Prime Pro, or Elite Cup and claim an open slot #1–#12.</p>
+                </div>
+              </li>
+              <li>
+                <span class="seq-step">02</span>
+                <div>
+                  <strong>Verify UPI Entry</strong>
+                  <p>Send entry via GPay, PhonePe, or Paytm and forward the screenshot on WhatsApp.</p>
+                </div>
+              </li>
+              <li>
+                <span class="seq-step">03</span>
+                <div>
+                  <strong>Receive Room ID (T-10 Min)</strong>
+                  <p>Room ID and password drop on Discord and WhatsApp 10 minutes before match lock.</p>
+                </div>
+              </li>
+              <li>
+                <span class="seq-step">04</span>
+                <div>
+                  <strong>Post-Match Audit &amp; Payout</strong>
+                  <p>Scores are checked for anti-cheat compliance; top 3 and Kill MVP settle via UPI.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="compliance-box">
+              <h4>Skill-Based Esports Notice</h4>
+              <p>All matches organized on this platform are 100% skill-based custom room competitions. We do not promote or facilitate gambling, betting, or wagering. Players under 18 must participate with guardian consent, and UPI transactions must be completed by an adult (18+).</p>
+            </div>
+          </div>
+
+          <div class="protocol-column">
+            <div class="rule-tabs" role="tablist" aria-label="Filter scrim regulations">
+              <button type="button" class="rule-tab is-active" role="tab" aria-selected="true" data-rule-filter="all">All Rules</button>
+              <button type="button" class="rule-tab" role="tab" aria-selected="false" data-rule-filter="roster">Squad &amp; Device</button>
+              <button type="button" class="rule-tab" role="tab" aria-selected="false" data-rule-filter="integrity">Anti-Cheat</button>
+              <button type="button" class="rule-tab" role="tab" aria-selected="false" data-rule-filter="payments">UPI &amp; Refunds</button>
+            </div>
+
+            <div class="protocol-list" id="protocolList">
+              <article class="protocol-row" data-rule-cat="roster">
+                <span class="rule-tag tag-ok">REQUIRED</span>
+                <div>
+                  <h4>4-Player Mobile Squads Only</h4>
+                  <p>Android and iOS smartphones only. Solo or incomplete duo entries into squad blocks are removed without refund unless approved prior to room start.</p>
+                </div>
+              </article>
+
+              <article class="protocol-row" data-rule-cat="integrity">
+                <span class="rule-tag tag-ban">BANNED</span>
+                <div>
+                  <h4>Zero Emulators, Scripts, or Mod APKs</h4>
+                  <p>BlueStacks, MSI App Player, third-party macros, aim-assist files, or modified clients result in immediate lobby kick and permanent roster blacklist.</p>
+                </div>
+              </article>
+
+              <article class="protocol-row" data-rule-cat="roster">
+                <span class="rule-tag tag-ok">SLOT LOCK</span>
+                <div>
+                  <h4>Occupy Designated Slot Number</h4>
+                  <p>Teams must sit only in their confirmed custom room slot (#01–#12). Sitting in another squad's slot delays launch and risks removal before match 1.</p>
+                </div>
+              </article>
+
+              <article class="protocol-row" data-rule-cat="integrity">
+                <span class="rule-tag tag-ban">BANNED</span>
+                <div>
+                  <h4>No Teaming or Mid-Block Swaps</h4>
+                  <p>Cross-squad teaming, loot sharing, or swapping unregistered accounts mid-session voids all earned placement and kill points for the match block.</p>
+                </div>
+              </article>
+
+              <article class="protocol-row" data-rule-cat="payments">
+                <span class="rule-tag tag-warn">DISPATCH</span>
+                <div>
+                  <h4>10-Minute Pre-Match Room ID Window</h4>
+                  <p>Room ID and password release 10 minutes before scheduled start. Teams failing to join before lock forfeit their slot without refund.</p>
+                </div>
+              </article>
+
+              <article class="protocol-row" data-rule-cat="payments">
+                <span class="rule-tag tag-warn">REFUNDS</span>
+                <div>
+                  <h4>Non-Refundable After Room Release</h4>
+                  <p>Entry fees cover lobby hosting and administration and are non-refundable once the Room ID is shared, except when cancelled by the organizer.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 5: SAMPLE LEADERBOARD STANDINGS ═══ -->
+    <section class="surface-steel section-block" id="standings">
+      <div class="container">
+        <div class="threshold-bar is-dark standings-head">
+          <div>
+            <h2 class="section-heading">SEASON STANDINGS LEDGER</h2>
+            <p class="threshold-note">Sample points table preview (demo data for client evaluation — swap with live sheet or API).</p>
+          </div>
+          <div class="standings-tabs" role="tablist" aria-label="Standings timeframe">
+            <button type="button" class="standings-tab is-active" role="tab" aria-selected="true" data-period="weekly">Weekly</button>
+            <button type="button" class="standings-tab" role="tab" aria-selected="false" data-period="monthly">Monthly</button>
+            <button type="button" class="standings-tab" role="tab" aria-selected="false" data-period="alltime">All-Time</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ledger-table is-dark" aria-live="polite">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Squad</th>
+                <th scope="col">Matches</th>
+                <th scope="col">Booyahs</th>
+                <th scope="col">Kills</th>
+                <th scope="col">Total Points</th>
+                <th scope="col">Sample Winnings</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody">
+              <!-- Populated by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 6: DIRECT REGISTRATION & UPI DISPATCH ═══ -->
+    <section class="surface-chalk section-block" id="register">
+      <div class="container">
+        <div class="threshold-bar">
+          <h2 class="section-heading">RESERVE YOUR SQUAD SLOT</h2>
+          <p class="threshold-note">Generate a formatted booking ticket with UPI details and direct WhatsApp confirmation.</p>
+        </div>
+
+        <div class="register-split">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="squadName">Squad Name <span aria-hidden="true">*</span></label>
+                <input id="squadName" name="squadName" type="text" placeholder="e.g. GARUDA ESPORTS" required maxlength="32" />
+                <span class="field-error" id="errSquadName" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="captainIgn">Captain In-Game Name (IGL) <span aria-hidden="true">*</span></label>
+                <input id="captainIgn" name="captainIgn" type="text" placeholder="e.g. VANGUARD_IGL" required maxlength="28" />
+                <span class="field-error" id="errCaptainIgn" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="captainUid">Captain Free Fire UID <span aria-hidden="true">*</span></label>
+                <input id="captainUid" name="captainUid" type="text" inputmode="numeric" placeholder="8 to 12 digit UID" required maxlength="14" />
+                <span class="field-error" id="errCaptainUid" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="whatsappInput">WhatsApp Number <span aria-hidden="true">*</span></label>
+                <input id="whatsappInput" name="whatsappInput" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" required maxlength="16" />
+                <span class="field-error" id="errWhatsapp" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="formTier">Scrim Tier <span aria-hidden="true">*</span></label>
+                <select id="formTier" name="formTier" required>
+                  <option value="starter">Starter — ₹30 / squad</option>
+                  <option value="pro" selected>Prime Pro — ₹50 / squad</option>
+                  <option value="elite">Elite Cup — ₹100 / squad</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="formWindow">Lobby Time <span aria-hidden="true">*</span></label>
+                <select id="formWindow" name="formWindow" required></select>
+              </div>
+
+              <div class="field">
+                <label for="formSlot">Preferred Slot # <span aria-hidden="true">*</span></label>
+                <select id="formSlot" name="formSlot" required></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="utrRef">UPI Reference / UTR (Optional if paying after check)</label>
+              <input id="utrRef" name="utrRef" type="text" placeholder="12-digit UPI UTR or leave blank to pay via WhatsApp" maxlength="24" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-vermilion" id="submitBookingBtn">Generate Booking Ticket</button>
+              <span class="form-helper">Prepares your UPI slip and WhatsApp dispatch message locally — no login required.</span>
+            </div>
+          </form>
+
+          <aside class="dispatch-card" id="dispatchCard" aria-live="polite">
+            <div class="dispatch-top">
+              <span class="dispatch-status" id="dispatchStatus">AWAITING SQUAD DETAILS</span>
+              <span class="mono-meta" id="dispatchFeeTag">ENTRY: ₹50</span>
+            </div>
+
+            <div id="dispatchBody">
+              <h3 class="dispatch-title">UPI Payment &amp; Organizer Rails</h3>
+              <p class="dispatch-copy">Complete registration on the left to generate a ready-to-send booking slip, or reach organizers directly below.</p>
+
+              <div class="upi-box">
+                <div>
+                  <span class="upi-box-label">OFFICIAL UPI ID (GPAY · PHONEPE · PAYTM)</span>
+                  <strong class="upi-box-id" data-config-upi id="upiValueDisplay">vanguardscrims@upi</strong>
+                </div>
+                <button type="button" class="copy-btn" id="copyUpiBtn">Copy UPI</button>
+              </div>
+
+              <dl class="organizer-list">
+                <div>
+                  <dt>WhatsApp Desk</dt>
+                  <dd data-config-whatsapp>+91 98765 43210</dd>
+                </div>
+                <div>
+                  <dt>Discord Server</dt>
+                  <dd><a href="https://discord.gg/your-server-invite" target="_blank" rel="noopener noreferrer" data-config-discord-link>discord.gg/vanguardscrims</a></dd>
+                </div>
+                <div>
+                  <dt>Instagram</dt>
+                  <dd><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" data-config-ig-link>@vanguardscrims.in</a></dd>
+                </div>
+                <div>
+                  <dt>Support Email</dt>
+                  <dd><a href="mailto:organizers@vanguardscrims.example" data-config-email>organizers@vanguardscrims.example</a></dd>
+                </div>
+              </dl>
+
+              <details class="handoff-note">
+                <summary>Client Handoff: How to update brand &amp; contacts</summary>
+                <p>Edit <code>site-config.js</code> once to replace the brand name, UPI ID, WhatsApp number, Discord invite, entry fees, and prize pools across the entire site.</p>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-wordmark" data-config-brand>VANGUARD SCRIMS</span>
+        </div>
+        <p class="footer-disclaimer">
+          Independent skill-based Free Fire Max custom room tournament organizer. Not affiliated with or endorsed by Garena. No gambling or wagering.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#top">Lobby Board</a>
+        <a href="#schedule">Daily Schedule</a>
+        <a href="#scoring">Scoring Calculator</a>
+        <a href="#standings">Standings</a>
+        <a href="#register">Book a Slot</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies &amp; Rules</h4>
+        <a href="#rules" data-jump-rule="integrity">Anti-Cheat Policy</a>
+        <a href="#rules" data-jump-rule="payments">Refund Policy</a>
+        <a href="#rules" data-jump-rule="roster">Mobile-Only Eligibility</a>
+        <a href="#register">UPI Support Desk</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span data-config-year>2026</span> <span data-config-brand>VANGUARD SCRIMS</span>. Skill-Based Competitive Esports.</span>
+      <span data-config-operator>Editable White-Label Scrims Showcase</span>
+    </div>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

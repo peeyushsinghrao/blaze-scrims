@@ -1,0 +1,233 @@
+{
+  "title": "Choose the visual direction for VANGUARD SCRIMS",
+  "question": "Select a visual direction for your Free Fire paid scrims site. Compare the assigned Arena Pit-Board system against the Broadcast Desk pick, the competitive challengers, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Arena Pit-Board & Matchday Gate",
+      "kicker": "THE ROLL",
+      "lineage": "Floodlit stadium pit-boards & physical LAN matchday registration tickets",
+      "thesis": "Anodized steel scoreboard clarity paired with a physical chalk-paper booking ticket—zero neon tropes, instant lobby math.",
+      "palette": [
+        "#15171A",
+        "#F2F1EA",
+        "#DC2626",
+        "#D97706"
+      ],
+      "materials": [
+        "anodized slate",
+        "chalk-paper slip",
+        "tabular numerals"
+      ],
+      "viewport": "Full-bleed pit-board header with interactive Tier/Slot switcher and live rupee payout ledger in the first screen.",
+      "risk": "Depends on strict tabular alignment and disciplined contrast between dark scoreboard steel and chalk-paper booking panels.",
+      "raised": [
+        {
+          "from": "challenger-illuminated",
+          "raise": "Each section opens with an unambiguous ruled threshold header and ledger index rather than floating titles."
+        },
+        {
+          "from": "challenger-teen-quiz",
+          "raise": "Selecting a lobby tier or slot visibly stamps the active row and updates the ticket ledger immediately."
+        },
+        {
+          "from": "challenger-chromatophore",
+          "raise": "Switching tiers shifts the entire scoreboard matrix, map sequence, and payout split as one state."
+        },
+        {
+          "from": "challenger-alphabet-storm",
+          "raise": "Monumental condensed scoreboard type carries the hierarchy directly without emoji icons or decorative badges."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "comp": ".impeccable/mocks/decision/assigned.png"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "FFWS Broadcast Lower-Third Desk",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Official mobile esports LAN broadcast graphics & caster point desks",
+      "thesis": "High-authority dark broadcast matte with chamfered ticker rails and championship gold match-card splits.",
+      "palette": [
+        "#111317",
+        "#1C2028",
+        "#E5A93C",
+        "#F4F5F7"
+      ],
+      "materials": [
+        "broadcast matte",
+        "gold signal rules"
+      ],
+      "viewport": "Broadcast match banner above a live lower-third lobby selector and 12-team leaderboard preview.",
+      "risk": "Familiar esports broadcast aesthetic that most competitive gaming platforms gravitate toward first.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "comp": ".impeccable/mocks/decision/model-pick.png"
+    },
+    {
+      "id": "challenger-darkroom",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-darkroom-safelight-bay",
+      "label": "Amber Safelight Dispatch Bay",
+      "verdict": "competitive",
+      "lineage": "Timed darkroom exposure stations",
+      "thesis": "Frames scrim registration as a four-stage irreversible dispatch: Pick Tier → UPI Verify → Lock Slot → Room ID.",
+      "palette": [
+        "#1A1108",
+        "#D97706",
+        "#F5EFE6",
+        "#382510"
+      ],
+      "materials": [
+        "amber safelight wash",
+        "stepped exposure strips"
+      ],
+      "viewport": "Four numbered dispatch stations across the first screen showing exact minutes until Room ID release.",
+      "case": "Maps naturally onto the 4-step paid scrim ritual, though amber monochrome reduces quick tier-price scanning.",
+      "risk": "Can feel overly low-key on bright phone screens outdoors unless paper-white edges stay crisp.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-darkroom-safelight-bay-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-darkroom.html",
+      "comp": ".impeccable/mocks/decision/challenger-darkroom.png"
+    },
+    {
+      "id": "challenger-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Foundry Prize-Pool Specimen",
+      "verdict": "competitive",
+      "lineage": "Swiss variable type specimen & coordinate grid",
+      "thesis": "Strips esports chrome down to oversized tabular payout math and live interactive kill-point sliders on crisp paper.",
+      "palette": [
+        "#FAF9F6",
+        "#121212",
+        "#E11D48",
+        "#E5E4DE"
+      ],
+      "materials": [
+        "uncoated paper",
+        "hairline coordinate grid"
+      ],
+      "viewport": "Giant ₹1,200 / ₹600 / ₹300 prize-pool specimen paired with live placement + kill point sliders.",
+      "case": "Wins on clarity and trust for rupee math; lacks immediate squad-battle energy without strong match imagery or pacing.",
+      "risk": "May read too austere or editorial for teenage Free Fire squad captains expecting competitive fire.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp",
+      "html": ".impeccable/mocks/decision/challenger-specimen.html",
+      "comp": ".impeccable/mocks/decision/challenger-specimen.png"
+    },
+    {
+      "id": "challenger-illuminated",
+      "kind": "challenger",
+      "catalogId": "typography-calligraphy-writing-illuminated-initial-vine",
+      "label": "Illuminated Manuscript Margin",
+      "verdict": "declined",
+      "lineage": "Vellum gold-leaf initials & marginal vines",
+      "palette": [
+        "#F5EFE0",
+        "#C89D3C",
+        "#1E3A8A",
+        "#B91C1C"
+      ],
+      "materials": [
+        "vellum",
+        "gold leaf"
+      ],
+      "case": "Fuses poorly: medieval manuscript ornament jars with Indian mobile esports squad culture and slows slot scanning.",
+      "kept": "Deliberate structural threshold markers opening each major section.",
+      "hero": "https://impeccable.style/worlds/cards/typography-calligraphy-writing-illuminated-initial-vine-hero.webp"
+    },
+    {
+      "id": "challenger-teen-quiz",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-teen-magazine-quiz",
+      "label": "Nineties Magazine Quiz Spread",
+      "verdict": "declined",
+      "lineage": "Torn-edge halftone spreads & gel-pen checkmarks",
+      "palette": [
+        "#F7F7F5",
+        "#EC4899",
+        "#84CC16",
+        "#18181B"
+      ],
+      "materials": [
+        "newsprint",
+        "halftone collage"
+      ],
+      "case": "Fuses poorly: nostalgic 90s teen-mag styling undermines real-money UPI trust and competitive squad seriousness.",
+      "kept": "Immediate tactile mark/stamp confirmation on tier and slot selection.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-teen-magazine-quiz-hero.webp"
+    },
+    {
+      "id": "challenger-chromatophore",
+      "kind": "challenger",
+      "catalogId": "reefs-bioluminescent-nocturnal-chromatophore-skin-language",
+      "label": "Chromatophore Signal Skin",
+      "verdict": "declined",
+      "lineage": "Living reef pigment expansion patterns",
+      "palette": [
+        "#F3ECE0",
+        "#9A3412",
+        "#0D9488",
+        "#1E1B18"
+      ],
+      "materials": [
+        "organic skin wave",
+        "iridophore flash"
+      ],
+      "case": "Fuses poorly: biological reef camouflage adds visual noise where captains need fast tabular schedule and prize certainty.",
+      "kept": "Whole-board state shift when toggling between Starter, Pro, and Elite lobbies.",
+      "hero": "https://impeccable.style/worlds/cards/reefs-bioluminescent-nocturnal-chromatophore-skin-language-hero.webp"
+    },
+    {
+      "id": "challenger-alphabet-storm",
+      "kind": "challenger",
+      "catalogId": "dream-surreal-impossible-worlds-alphabet-storm",
+      "label": "Alphabet Storm Front",
+      "verdict": "declined",
+      "lineage": "Surreal typographic weather systems",
+      "palette": [
+        "#FFFFFF",
+        "#0A0A0A",
+        "#9CA3AF"
+      ],
+      "materials": [
+        "paper white",
+        "storm grotesk"
+      ],
+      "case": "Fuses poorly: dissolving copy into weather fronts obscures time slots, rules, and UID entry requirements.",
+      "kept": "Monumental display scale establishing page hierarchy without decorative icons.",
+      "hero": "https://impeccable.style/worlds/cards/dream-surreal-impossible-worlds-alphabet-storm-hero.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Standard Esports Portal (Eagle Benchmark)",
+    "thesis": "Conventional dark-slate esports portal with top bar, stat strip, and tournament grid.",
+    "palette": [
+      "#0F172A",
+      "#FFFFFF",
+      "#2563EB",
+      "#FF6B35"
+    ],
+    "materials": [
+      "rounded cards",
+      "app-style nav"
+    ],
+    "viewport": "Centered stat bar over tournament event cards and community link grid.",
+    "risk": "Looks indistinguishable from standard tournament template portals by design.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "comp": ".impeccable/mocks/decision/canon.png"
+  },
+  "steer": true
+}
