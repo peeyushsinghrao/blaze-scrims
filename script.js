@@ -1,388 +1,298 @@
-/**
- * VANGUARD SCRIMS — Client Logic
- * Syncs lobby tier/time/slot selection across hero ticket, schedule table,
- * scoring calculator, rules tabs, standings table, and WhatsApp/UPI dispatch.
- */
-(function () {
-  const cfg = window.SCRIM_CONFIG;
-  if (!cfg) return;
+/* ══════════════════════════════════════════════════
+   BLAZE SCRIMS — JAVASCRIPT
+   Particles · Scroll FX · Counter · Navbar · Form
+   ══════════════════════════════════════════════════ */
 
-  document.querySelectorAll("[data-config-brand]").forEach((el) => {
-    el.textContent = cfg.brandName;
-  });
-  document.querySelectorAll("[data-config-upi]").forEach((el) => {
-    el.textContent = cfg.upiId;
-  });
-  document.querySelectorAll("[data-config-whatsapp]").forEach((el) => {
-    el.textContent = cfg.whatsappDisplay;
-  });
-  document.querySelectorAll("[data-config-year]").forEach((el) => {
-    el.textContent = cfg.year;
-  });
-  document.querySelectorAll("[data-config-operator]").forEach((el) => {
-    el.textContent = cfg.operatorNote;
-  });
-  document.querySelectorAll("[data-config-discord-link]").forEach((el) => {
-    el.href = cfg.discordUrl;
-    el.textContent = cfg.discordLabel;
-  });
-  document.querySelectorAll("[data-config-ig-link]").forEach((el) => {
-    el.href = cfg.instagramUrl;
-    el.textContent = cfg.instagramHandle;
-  });
-  document.querySelectorAll("[data-config-email]").forEach((el) => {
-    el.href = `mailto:${cfg.supportEmail}`;
-    el.textContent = cfg.supportEmail;
-  });
+// ─── NAVBAR SCROLL ───────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
 
-  let state = {
-    tierId: "pro",
-    windowCode: "P19",
-    selectedSlot: 9
-  };
-
-  const els = {
-    tierTabs: document.querySelectorAll(".tier-tab"),
-    windowSwitcher: document.getElementById("windowSwitcher"),
-    ticketHeading: document.getElementById("ticketHeading"),
-    ticketSub: document.getElementById("ticketSub"),
-    payFirst: document.getElementById("payFirst"),
-    paySecond: document.getElementById("paySecond"),
-    payThird: document.getElementById("payThird"),
-    payMvp: document.getElementById("payMvp"),
-    slotOpenCount: document.getElementById("slotOpenCount"),
-    heroSlotMatrix: document.getElementById("heroSlotMatrix"),
-    ticketMaps: document.getElementById("ticketMaps"),
-    ticketSelectionNote: document.getElementById("ticketSelectionNote"),
-    heroBookBtn: document.getElementById("heroBookBtn"),
-    formTier: document.getElementById("formTier"),
-    formWindow: document.getElementById("formWindow"),
-    formSlot: document.getElementById("formSlot"),
-    dispatchFeeTag: document.getElementById("dispatchFeeTag")
-  };
-
-  function getActiveTier() {
-    return cfg.tiers[state.tierId] || cfg.tiers.pro;
+// ─── HAMBURGER MENU ──────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  const spans = hamburger.querySelectorAll('span');
+  if (mobileMenu.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
   }
+});
+// Close mobile menu when link clicked
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+  });
+});
 
-  function getActiveWindow() {
-    const tier = getActiveTier();
-    return tier.windows.find((w) => w.code === state.windowCode) || tier.windows[0];
+// ─── PARTICLES ───────────────────────────────────────
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = -Math.random() * 0.5 - 0.2;
+    this.size = Math.random() * 2 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.6
+      ? `rgba(255,107,0,${this.alpha})`
+      : Math.random() > 0.5
+        ? `rgba(255,45,45,${this.alpha})`
+        : `rgba(255,215,0,${this.alpha * 0.5})`;
+    this.life = 0;
+    this.maxLife = Math.random() * 200 + 100;
   }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life++;
+    if (this.y < 0 || this.life > this.maxLife) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = (1 - this.life / this.maxLife) * this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
 
-  function renderLobbyState() {
-    const tier = getActiveTier();
-    const win = getActiveWindow();
-    state.windowCode = win.code;
+// Init particles
+for (let i = 0; i < 120; i++) {
+  const p = new Particle();
+  p.life = Math.random() * p.maxLife; // stagger
+  particles.push(p);
+}
 
-    if (!win.openSlots.includes(state.selectedSlot)) {
-      state.selectedSlot = win.openSlots[0] || 9;
+// Draw connecting lines
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.save();
+        ctx.globalAlpha = (1 - dist / 100) * 0.08;
+        ctx.strokeStyle = 'rgba(255,107,0,1)';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
+  }
+}
 
-    els.tierTabs.forEach((tab) => {
-      const active = tab.dataset.tier === tier.id;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
 
-    els.windowSwitcher.innerHTML = "";
-    tier.windows.forEach((w) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `window-btn${w.code === win.code ? " is-active" : ""}`;
-      btn.textContent = w.time.replace(" IST", "");
-      btn.addEventListener("click", () => {
-        state.windowCode = w.code;
-        renderLobbyState();
+// ─── MOUSE REPEL EFFECT ──────────────────────────────
+let mouse = { x: null, y: null };
+window.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  particles.forEach(p => {
+    const dx = p.x - mouse.x;
+    const dy = p.y - mouse.y;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 80) {
+      p.vx += dx / dist * 0.3;
+      p.vy += dy / dist * 0.3;
+    }
+  });
+});
+
+// ─── COUNTER ANIMATION ───────────────────────────────
+function animateCounter(el, target, duration = 2000) {
+  const start = performance.now();
+  const update = (now) => {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    const value = Math.round(eased * target);
+    el.textContent = value >= 1000
+      ? value.toLocaleString('en-IN')
+      : value.toString();
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+// ─── SCROLL REVEAL ───────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay || 0;
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, delay);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+// Stagger siblings in grid
+document.querySelectorAll('[data-aos]').forEach((el, i) => {
+  const siblings = [...el.parentElement.children].filter(c => c.hasAttribute('data-aos'));
+  const idx = siblings.indexOf(el);
+  el.dataset.delay = idx * 100;
+  revealObserver.observe(el);
+});
+
+// ─── COUNTER OBSERVER ────────────────────────────────
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-count'));
+      animateCounter(el, target);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => {
+  counterObserver.observe(el);
+});
+
+// ─── ACTIVE NAV LINK ─────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === `#${entry.target.id}`) {
+          link.style.color = 'var(--orange)';
+        }
       });
-      els.windowSwitcher.appendChild(btn);
-    });
-
-    els.ticketHeading.textContent = `${tier.name} · ${win.time}`;
-    els.ticketSub.textContent = `${tier.matches}-Match Rotation · Sample Lobby #${win.code} (Demo Preview)`;
-    els.payFirst.textContent = `₹${tier.payouts.first}`;
-    els.paySecond.textContent = `₹${tier.payouts.second}`;
-    els.payThird.textContent = `₹${tier.payouts.third}`;
-    els.payMvp.textContent = `₹${tier.payouts.mvp}`;
-    els.slotOpenCount.textContent = `${win.openSlots.length} Open / 12`;
-    els.ticketMaps.textContent = [...new Set(tier.maps)].join(" · ").toUpperCase();
-    els.heroBookBtn.textContent = `Book Slot #${String(state.selectedSlot).padStart(2, "0")} — ₹${tier.entryFee}`;
-    els.dispatchFeeTag.textContent = `ENTRY: ₹${tier.entryFee}`;
-
-    els.heroSlotMatrix.innerHTML = "";
-    for (let i = 1; i <= 12; i++) {
-      const numStr = String(i).padStart(2, "0");
-      const isOpen = win.openSlots.includes(i);
-      if (isOpen) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `slot-btn${i === state.selectedSlot ? " is-selected" : ""}`;
-        btn.innerHTML = `<span>#${numStr}</span><span>${i === state.selectedSlot ? "SELECTED" : "OPEN"}</span>`;
-        btn.addEventListener("click", () => {
-          state.selectedSlot = i;
-          renderLobbyState();
-        });
-        els.heroSlotMatrix.appendChild(btn);
-      } else {
-        const div = document.createElement("div");
-        div.className = "slot-locked";
-        const squadAlias = cfg.sampleRoster[i] || "LOCKED";
-        div.innerHTML = `<span>#${numStr}</span><span>${squadAlias}</span>`;
-        els.heroSlotMatrix.appendChild(div);
-      }
     }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => sectionObserver.observe(s));
 
-    els.ticketSelectionNote.textContent = `Selected: Slot #${String(state.selectedSlot).padStart(2, "0")}`;
+// ─── FORM SUBMISSION ─────────────────────────────────
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
 
-    els.formTier.value = tier.id;
-    els.formWindow.innerHTML = "";
-    tier.windows.forEach((w) => {
-      const opt = document.createElement("option");
-      opt.value = w.code;
-      opt.textContent = `${w.time} — ${w.label}`;
-      if (w.code === win.code) opt.selected = true;
-      els.formWindow.appendChild(opt);
-    });
+  const btn = this.querySelector('.form-submit');
+  btn.textContent = '⚡ PROCESSING...';
+  btn.disabled = true;
 
-    els.formSlot.innerHTML = "";
-    win.openSlots.forEach((slotNum) => {
-      const opt = document.createElement("option");
-      opt.value = String(slotNum);
-      opt.textContent = `Slot #${String(slotNum).padStart(2, "0")} (Open)`;
-      if (slotNum === state.selectedSlot) opt.selected = true;
-      els.formSlot.appendChild(opt);
-    });
+  setTimeout(() => {
+    btn.textContent = '🔥 SUBMIT REGISTRATION';
+    btn.disabled = false;
+    this.reset();
+    document.getElementById('successModal').classList.add('active');
+  }, 1200);
+});
+
+// ─── PARALLAX HERO ───────────────────────────────────
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  const heroVisual = document.querySelector('.hero-visual');
+  if (heroContent && scrolled < window.innerHeight) {
+    heroContent.style.transform = `translateY(${scrolled * 0.08}px)`;
+    if (heroVisual) heroVisual.style.transform = `translateY(${scrolled * 0.04}px)`;
   }
+});
 
-  els.tierTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      state.tierId = tab.dataset.tier;
-      state.windowCode = cfg.tiers[state.tierId].windows[0].code;
-      renderLobbyState();
-    });
-  });
-
-  document.querySelectorAll("[data-pick-tier]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.tierId = btn.dataset.pickTier;
-      state.windowCode = btn.dataset.pickWindow;
-      renderLobbyState();
-      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  els.formTier.addEventListener("change", () => {
-    state.tierId = els.formTier.value;
-    state.windowCode = cfg.tiers[state.tierId].windows[0].code;
-    renderLobbyState();
-  });
-  els.formWindow.addEventListener("change", () => {
-    state.windowCode = els.formWindow.value;
-    renderLobbyState();
-  });
-  els.formSlot.addEventListener("change", () => {
-    state.selectedSlot = parseInt(els.formSlot.value, 10);
-    renderLobbyState();
-  });
-
-  renderLobbyState();
-
-  const placementTable = { 1: 12, 2: 9, 3: 8, 4: 7, 5: 6, 6: 5, 7: 4, 8: 3, 9: 2, 10: 1, 11: 0, 12: 0 };
-  const calcPlace = document.getElementById("calcPlace");
-  const calcKills = document.getElementById("calcKills");
-  const calcMatches = document.getElementById("calcMatches");
-
-  function updateCalculator() {
-    const rank = parseInt(calcPlace.value, 10);
-    const kills = parseInt(calcKills.value, 10);
-    const matches = parseInt(calcMatches.value, 10);
-    const perMatchPlace = placementTable[rank] || 0;
-    const totalPlace = perMatchPlace * matches;
-    const totalScore = totalPlace + kills;
-
-    document.getElementById("calcPlaceVal").textContent = `#${rank} (${perMatchPlace} pts/match)`;
-    document.getElementById("calcKillsVal").textContent = `${kills} Kills (+${kills} pts)`;
-    document.getElementById("calcMatchesVal").textContent = `${matches} ${matches === 1 ? "Match" : "Matches"}`;
-    document.getElementById("calcPlaceTotal").textContent = `${totalPlace} PTS`;
-    document.getElementById("calcKillTotal").textContent = `${kills} PTS`;
-    document.getElementById("calcTotalScore").textContent = `${totalScore} PTS`;
-  }
-
-  [calcPlace, calcKills, calcMatches].forEach((input) => {
-    input.addEventListener("input", updateCalculator);
-  });
-  updateCalculator();
-
-  const ruleTabs = document.querySelectorAll(".rule-tab");
-  const ruleRows = document.querySelectorAll(".protocol-row");
-
-  function setRuleFilter(filter) {
-    ruleTabs.forEach((t) => {
-      const match = t.dataset.ruleFilter === filter;
-      t.classList.toggle("is-active", match);
-      t.setAttribute("aria-selected", String(match));
-    });
-    ruleRows.forEach((row) => {
-      row.hidden = filter !== "all" && row.dataset.ruleCat !== filter;
-    });
-  }
-
-  ruleTabs.forEach((tab) => {
-    tab.addEventListener("click", () => setRuleFilter(tab.dataset.ruleFilter));
-  });
-
-  document.querySelectorAll("[data-jump-rule]").forEach((link) => {
-    link.addEventListener("click", () => {
-      setRuleFilter(link.dataset.jumpRule);
-    });
-  });
-
-  const standingsTabs = document.querySelectorAll(".standings-tab");
-  const standingsBody = document.getElementById("standingsBody");
-
-  function renderStandings(period) {
-    standingsTabs.forEach((t) => {
-      const active = t.dataset.period === period;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-
-    const rows = cfg.standings[period] || cfg.standings.weekly;
-    standingsBody.innerHTML = rows
-      .map(
-        (r) => `
-      <tr>
-        <td class="mono-cell">#0${r.rank}</td>
-        <td><strong>${r.squad}</strong></td>
-        <td class="mono-cell">${r.matches}</td>
-        <td class="mono-cell">${r.booyah}</td>
-        <td class="mono-cell">${r.kills}</td>
-        <td class="mono-cell strong-num">${r.points}</td>
-        <td class="mono-cell">${r.payout}</td>
-      </tr>`
-      )
-      .join("");
-  }
-
-  standingsTabs.forEach((tab) => {
-    tab.addEventListener("click", () => renderStandings(tab.dataset.period));
-  });
-  renderStandings("weekly");
-
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileDrawer = document.getElementById("mobileDrawer");
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = !mobileDrawer.hidden;
-    mobileDrawer.hidden = isOpen;
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  });
-
-  mobileDrawer.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => {
-      mobileDrawer.hidden = true;
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  function attachCopyHandler(btn, textToCopy, resetLabel) {
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          btn.textContent = "Copied";
-          setTimeout(() => {
-            btn.textContent = resetLabel;
-          }, 1800);
-        });
+// ─── SLOT LIVE ANIMATION ─────────────────────────────
+// Randomly "fill" one of the empty slots to create urgency
+function animateSlots() {
+  const emptySlots = document.querySelectorAll('.ff-card .slot.empty');
+  const slotsText = document.querySelector('.ff-slots-text');
+  if (emptySlots.length > 0) {
+    const randomDelay = 3000 + Math.random() * 7000;
+    setTimeout(() => {
+      if (emptySlots.length > 0 && Math.random() > 0.5) {
+        const slot = emptySlots[Math.floor(Math.random() * emptySlots.length)];
+        slot.classList.remove('empty');
+        slot.classList.add('filled');
+        slot.textContent = '●';
+        const filled = document.querySelectorAll('.ff-card .slot.filled').length;
+        const total = document.querySelectorAll('.ff-card .slot').length;
+        if (slotsText) slotsText.textContent = `${filled}/${total} Squads Joined`;
       }
-    });
+      animateSlots();
+    }, randomDelay);
   }
+}
+animateSlots();
 
-  attachCopyHandler(document.getElementById("copyUpiBtn"), cfg.upiId, "Copy UPI");
+// ─── CURSOR GLOW ─────────────────────────────────────
+const cursorGlow = document.createElement('div');
+cursorGlow.style.cssText = `
+  position: fixed; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,0,0.06) 0%, transparent 70%);
+  pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
+  transition: left 0.1s ease, top 0.1s ease;
+`;
+document.body.appendChild(cursorGlow);
+window.addEventListener('mousemove', e => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+});
 
-  const bookingForm = document.getElementById("bookingForm");
-  const dispatchStatus = document.getElementById("dispatchStatus");
-  const dispatchBody = document.getElementById("dispatchBody");
-
-  function setError(inputId, errId, msg) {
-    const input = document.getElementById(inputId);
-    const err = document.getElementById(errId);
-    input.classList.toggle("has-error", Boolean(msg));
-    err.textContent = msg;
-    return !msg;
-  }
-
-  bookingForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const squad = document.getElementById("squadName").value.trim();
-    const ign = document.getElementById("captainIgn").value.trim();
-    const uid = document.getElementById("captainUid").value.trim();
-    const phone = document.getElementById("whatsappInput").value.trim();
-    const utr = document.getElementById("utrRef").value.trim();
-
-    const validSquad = setError("squadName", "errSquadName", squad.length < 2 ? "Enter your squad tag or name." : "");
-    const validIgn = setError("captainIgn", "errCaptainIgn", ign.length < 2 ? "Enter the IGL / captain IGN." : "");
-    const validUid = setError("captainUid", "errCaptainUid", /^\d{8,12}$/.test(uid) ? "" : "Enter a valid 8–12 digit numeric Free Fire UID.");
-    const phoneDigits = phone.replace(/\D/g, "");
-    const validPhone = setError("whatsappInput", "errWhatsapp", phoneDigits.length < 10 ? "Enter a valid 10-digit WhatsApp number." : "");
-
-    if (!validSquad || !validIgn || !validUid || !validPhone) {
-      return;
+// ─── SMOOTH SCROLL ───────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-
-    const tier = getActiveTier();
-    const win = getActiveWindow();
-    const slotLabel = `#${String(state.selectedSlot).padStart(2, "0")}`;
-    const bookingText = [
-      `*${cfg.brandName} — SCRIM SLOT BOOKING*`,
-      `Squad: ${squad}`,
-      `Captain IGN: ${ign}`,
-      `Captain UID: ${uid}`,
-      `WhatsApp: ${phone}`,
-      `Lobby: ${tier.name} (${win.time})`,
-      `Slot Requested: ${slotLabel}`,
-      `Entry Fee: ₹${tier.entryFee} via ${cfg.upiId}`,
-      utr ? `UTR Ref: ${utr}` : "Payment Status: Sending UPI screenshot now"
-    ].join("\n");
-
-    const waUrl = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(bookingText)}`;
-
-    dispatchStatus.textContent = "BOOKING TICKET READY";
-    dispatchStatus.classList.add("is-ready");
-
-    dispatchBody.innerHTML = `
-      <h3 class="dispatch-title">Slot ${slotLabel} Ticket Prepared</h3>
-      <p class="dispatch-copy">Pay ₹${tier.entryFee} to the UPI ID below, then tap WhatsApp Dispatch to send your squad slip directly to the organizer desk.</p>
-      <dl class="ticket-summary-dl">
-        <div><dt>Squad</dt><dd>${escapeHtml(squad)}</dd></div>
-        <div><dt>Captain UID</dt><dd>${escapeHtml(uid)}</dd></div>
-        <div><dt>Lobby &amp; Slot</dt><dd>${tier.name} · ${win.time} (${slotLabel})</dd></div>
-        <div><dt>Entry Payable</dt><dd>₹${tier.entryFee}</dd></div>
-      </dl>
-      <div class="upi-box">
-        <div>
-          <span class="upi-box-label">PAY ENTRY VIA UPI</span>
-          <strong class="upi-box-id">${escapeHtml(cfg.upiId)}</strong>
-        </div>
-        <button type="button" class="copy-btn" id="copyConfirmedUpiBtn">Copy UPI</button>
-      </div>
-      <div class="dispatch-cta-stack">
-        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber">Send Booking on WhatsApp</a>
-        <button type="button" class="btn btn-steel-outline" id="copyBookingMsgBtn">Copy Slip for Discord</button>
-      </div>
-    `;
-
-    attachCopyHandler(document.getElementById("copyConfirmedUpiBtn"), cfg.upiId, "Copy UPI");
-    attachCopyHandler(document.getElementById("copyBookingMsgBtn"), bookingText, "Copy Slip for Discord");
   });
+});
 
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-})();
+// ─── CARD TILT EFFECT ────────────────────────────────
+document.querySelectorAll('.feature-card, .price-card, .testi-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    const tiltX = (y / rect.height) * 6;
+    const tiltY = -(x / rect.width) * 6;
+    card.style.transform = `perspective(600px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+console.log('%c🔥 BLAZE SCRIMS — Engineered for Champions', 'color: #FF6B00; font-size: 16px; font-weight: bold; font-family: monospace;');
